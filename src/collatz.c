@@ -26,7 +26,14 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-    printf("Starting number: %d\n", n);
-    printf("Next number: %d\n", next_collatz(n));
+    int steps = 0;
+
+    printf("%d", n);
+    while (n != 1) {
+        n = next_collatz(n);
+        printf(" -> %d", n);
+        steps++;
+    }
+    printf("\nSteps: %d\n", steps);
     return EXIT_SUCCESS;
 }

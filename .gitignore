@@ -1,0 +1,7 @@
+# Compiled program
+/collatz
+a.out
+*.o
+
+# macOS
+.DS_Store

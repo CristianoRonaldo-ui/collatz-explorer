@@ -1,4 +1,5 @@
 /* collatz.c */
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -31,6 +32,10 @@ int main(void) {
 
     printf("%lld", n);
     while (n != 1) {
+        if (n % 2 != 0 && n > (LLONG_MAX - 1) / 3) {
+            puts("\nThe next number is too large to compute.");
+            return EXIT_FAILURE;
+        }
         n = next_collatz(n);
         printf(" -> %lld", n);
         if (n > peak) {

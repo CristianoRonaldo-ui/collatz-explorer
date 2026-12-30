@@ -27,13 +27,18 @@ int main(void) {
     }
 
     int steps = 0;
+    long long peak = n;
 
     printf("%lld", n);
     while (n != 1) {
         n = next_collatz(n);
         printf(" -> %lld", n);
+        if (n > peak) {
+            peak = n;
+        }
         steps++;
     }
     printf("\nSteps: %d\n", steps);
+    printf("Peak: %lld\n", peak);
     return EXIT_SUCCESS;
 }

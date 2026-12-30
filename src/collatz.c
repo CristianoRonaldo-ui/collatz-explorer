@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 /* Returns the number that follows n in the Collatz sequence. */
-int next_collatz(int n) {
+long long next_collatz(long long n) {
     if (n % 2 == 0) {
         return n / 2;
     }
@@ -12,7 +12,7 @@ int next_collatz(int n) {
 
 int main(void) {
     char line[100];
-    int n;
+    long long n;
     char extra;
 
     printf("Enter a positive integer: ");
@@ -21,17 +21,17 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-    if (sscanf(line, "%d %c", &n, &extra) != 1 || n < 1) {
+    if (sscanf(line, "%lld %c", &n, &extra) != 1 || n < 1) {
         puts("Please enter a whole number of 1 or more.");
         return EXIT_FAILURE;
     }
 
     int steps = 0;
 
-    printf("%d", n);
+    printf("%lld", n);
     while (n != 1) {
         n = next_collatz(n);
-        printf(" -> %d", n);
+        printf(" -> %lld", n);
         steps++;
     }
     printf("\nSteps: %d\n", steps);
